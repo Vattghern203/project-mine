@@ -28,6 +28,9 @@ std::optional<game::DisplaySettings> SettingsStore::load() const {
     game::DisplaySettings settings;
     std::string line;
     while (std::getline(input, line)) {
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
         const auto separator = line.find('=');
         if (separator == std::string::npos) {
             continue;
